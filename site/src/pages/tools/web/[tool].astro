@@ -1,0 +1,31 @@
+---
+import ToolPage from '@chirag127/oriz-shell/ToolPage.astro';
+import MetaTags from '~/components/MetaTags';
+import OgPreview from '~/components/OgPreview';
+import RobotsTxt from '~/components/RobotsTxt';
+import Schema from '~/components/Schema';
+import Sitemap from '~/components/Sitemap';
+import Utm from '~/components/Utm';
+import { content } from '~/data/content';
+import { toolHref, webTools } from '~/data/tools';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  return webTools.map((tool) => ({ params: { tool: tool.slug }, props: { tool } }));
+}
+const { tool } = Astro.props;
+const c = content[tool.slug];
+if (!c) throw new Error(`Missing content for ${tool.slug}`);
+const related = webTools.filter((t) => t.slug !== tool.slug).slice(0, 4).map((t) => ({ name: t.name, tagline: t.tagline, href: toolHref(t.slug) }));
+---
+
+<BaseLayout title={tool.title} description={tool.description} crumb={tool.name}>
+  <ToolPage name={tool.name} tagline={tool.tagline} steps={c.steps} faqs={c.faqs} related={related}>
+    {tool.slug === 'meta-tags' && <MetaTags client:load />}
+    {tool.slug === 'og-preview' && <OgPreview client:load />}
+    {tool.slug === 'robots-txt' && <RobotsTxt client:load />}
+    {tool.slug === 'sitemap' && <Sitemap client:load />}
+    {tool.slug === 'utm' && <Utm client:load />}
+    {tool.slug === 'schema' && <Schema client:load />}
+  </ToolPage>
+</BaseLayout>

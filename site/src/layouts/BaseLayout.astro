@@ -1,0 +1,31 @@
+---
+import '~/styles/global.css';
+import Base from '@chirag127/oriz-shell/BaseLayout.astro';
+import Footer from '@chirag127/oriz-shell/Footer.astro';
+import Header from '@chirag127/oriz-shell/Header.astro';
+import { toolHref, webTools } from '~/data/tools';
+
+interface Props {
+  title: string;
+  description: string;
+  crumb?: string;
+}
+const { title, description, crumb } = Astro.props;
+const nav = [
+  { label: 'Tools', href: '/tools/' },
+  { label: 'Web', href: '/tools/web/' },
+];
+const tools = webTools.map((t) => ({ label: t.name, href: toolHref(t.slug) }));
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Tools', href: '/tools/' },
+  { label: 'Web', href: '/tools/web/' },
+  ...(crumb ? [{ label: crumb, href: Astro.url.pathname }] : []),
+];
+---
+
+<Base title={title} description={description} siteName="ORIZ Web Tools" siteUrl="https://oriz.in" breadcrumbs={breadcrumbs}>
+  <Header slot="header" name="ORIZ Web Tools" homeHref="/tools/web/" section="Web tools" nav={nav} tools={tools} />
+  <div class="mx-auto w-full max-w-4xl"><slot /></div>
+  <Footer slot="footer" name="ORIZ Web Tools" blurb="SEO and web tools that run in your browser." sectionTitle="Tools" links={nav} toolsTitle="Web tools" tools={tools} more={[]} credit="Your data stays on your device." />
+</Base>
