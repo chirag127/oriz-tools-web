@@ -61,7 +61,7 @@ export function DownloadButton({ text, filename, type = 'text/plain' }: { text: 
 
 export function Code({ text, label }: { text: string; label: string }) {
   return (
-    <pre aria-label={label} className="max-h-96 overflow-auto rounded-md border bg-muted p-3 font-mono text-xs whitespace-pre-wrap break-all">
+    <pre role="region" tabIndex={0} aria-label={label} className="max-h-96 overflow-auto rounded-md border bg-muted p-3 font-mono text-xs whitespace-pre-wrap break-all">
       {text || ' '}
     </pre>
   );
@@ -70,10 +70,12 @@ export function Code({ text, label }: { text: string; label: string }) {
 export function Warnings({ items }: { items: string[] }) {
   if (items.length === 0) return null;
   return (
-    <ul role="status" className="space-y-1 rounded-md border border-amber-500/50 bg-amber-500/10 p-3 text-sm">
-      {items.map((w) => (
-        <li key={w}>{w}</li>
-      ))}
-    </ul>
+    <div role="status" className="rounded-md border border-amber-500/50 bg-amber-500/10 p-3 text-sm">
+      <ul className="space-y-1">
+        {items.map((w) => (
+          <li key={w}>{w}</li>
+        ))}
+      </ul>
+    </div>
   );
 }
