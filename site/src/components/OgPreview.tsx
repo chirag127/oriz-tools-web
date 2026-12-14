@@ -6,7 +6,7 @@ import { Field, Warnings } from './ui';
 const SAMPLE = `<title>My page</title>
 <meta property="og:title" content="My page">
 <meta property="og:description" content="A short summary of the page.">
-<meta property="og:image" content="https://example.com/share.png">
+<meta property="og:image" content="https://oriz.in/pwa-512.png">
 <meta property="og:url" content="https://example.com/">
 <meta name="twitter:card" content="summary_large_image">`;
 

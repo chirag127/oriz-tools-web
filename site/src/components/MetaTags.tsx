@@ -18,7 +18,7 @@ export default function MetaTags() {
           <Textarea id="mt-desc" value={v.description} onChange={set('description')} />
         </Field>
         <Field label="Page URL (canonical)" id="mt-url"><Input id="mt-url" type="url" value={v.url} onChange={set('url')} placeholder="https://example.com/page/" /></Field>
-        <Field label="Share image URL" id="mt-img"><Input id="mt-img" type="url" value={v.image} onChange={set('image')} placeholder="https://example.com/share.png" /></Field>
+        <Field label="Share image URL" id="mt-img"><Input id="mt-img" type="url" value={v.image} onChange={set('image')} placeholder="https://oriz.in/pwa-512.png" /></Field>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Site name" id="mt-site"><Input id="mt-site" value={v.siteName} onChange={set('siteName')} /></Field>
           <Field label="Author" id="mt-author"><Input id="mt-author" value={v.author} onChange={set('author')} /></Field>
