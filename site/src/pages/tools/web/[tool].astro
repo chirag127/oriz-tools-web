@@ -1,4 +1,5 @@
 ---
+import CardGrid from '@chirag127/oriz-shell/CardGrid.astro';
 import ToolPage from '@chirag127/oriz-shell/ToolPage.astro';
 import MetaTags from '~/components/MetaTags';
 import OgPreview from '~/components/OgPreview';
@@ -6,8 +7,9 @@ import RobotsTxt from '~/components/RobotsTxt';
 import Schema from '~/components/Schema';
 import Sitemap from '~/components/Sitemap';
 import Utm from '~/components/Utm';
+import { toolCards } from '~/data/cards';
 import { content } from '~/data/content';
-import { toolHref, webTools } from '~/data/tools';
+import { webTools } from '~/data/tools';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 
 export function getStaticPaths() {
@@ -16,11 +18,11 @@ export function getStaticPaths() {
 const { tool } = Astro.props;
 const c = content[tool.slug];
 if (!c) throw new Error(`Missing content for ${tool.slug}`);
-const related = webTools.filter((t) => t.slug !== tool.slug).slice(0, 4).map((t) => ({ name: t.name, tagline: t.tagline, href: toolHref(t.slug) }));
+const related = toolCards(webTools.filter((t) => t.slug !== tool.slug).slice(0, 4));
 ---
 
 <BaseLayout title={tool.title} description={tool.description} crumb={tool.name}>
-  <ToolPage name={tool.name} tagline={tool.tagline} steps={c.steps} faqs={c.faqs} related={related}>
+  <ToolPage name={tool.name} tagline={tool.tagline} steps={c.steps} faqs={c.faqs} related={[]}>
     {tool.slug === 'meta-tags' && <MetaTags client:load />}
     {tool.slug === 'og-preview' && <OgPreview client:load />}
     {tool.slug === 'robots-txt' && <RobotsTxt client:load />}
@@ -28,4 +30,8 @@ const related = webTools.filter((t) => t.slug !== tool.slug).slice(0, 4).map((t)
     {tool.slug === 'utm' && <Utm client:load />}
     {tool.slug === 'schema' && <Schema client:load />}
   </ToolPage>
+  <section aria-labelledby="related" class="mt-12 space-y-4">
+    <h2 id="related" class="text-2xl font-semibold">Related tools</h2>
+    <CardGrid items={related} cols={2} label="Related tools" />
+  </section>
 </BaseLayout>

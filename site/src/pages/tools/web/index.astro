@@ -1,6 +1,8 @@
 ---
+import CardGrid from '@chirag127/oriz-shell/CardGrid.astro';
+import { toolCards } from '~/data/cards';
+import { webTools } from '~/data/tools';
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import { toolHref, webTools } from '~/data/tools';
 ---
 
 <BaseLayout title="Web tools" description="Free SEO and web tools: meta tags, Open Graph preview, robots.txt, sitemap, UTM builder and schema JSON-LD. All run in your browser.">
@@ -8,14 +10,7 @@ import { toolHref, webTools } from '~/data/tools';
     <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Web tools</h1>
     <p class="text-lg text-muted-foreground">SEO and web tools that run in your browser. Nothing is uploaded.</p>
   </div>
-  <ul class="mt-8 grid gap-4 sm:grid-cols-2">
-    {webTools.map((t) => (
-      <li>
-        <a href={toolHref(t.slug)} class="flex h-full flex-col gap-1 rounded-lg border p-4 transition-colors hover:bg-muted">
-          <span class="font-semibold">{t.name}</span>
-          <span class="text-sm text-muted-foreground">{t.tagline}</span>
-        </a>
-      </li>
-    ))}
-  </ul>
+  <div class="mt-8">
+    <CardGrid items={toolCards(webTools)} label="Web tools" />
+  </div>
 </BaseLayout>

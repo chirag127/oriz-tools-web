@@ -1,8 +1,6 @@
 ---
 import '~/styles/global.css';
-import Base from '@chirag127/oriz-shell/BaseLayout.astro';
-import Footer from '@chirag127/oriz-shell/Footer.astro';
-import Header from '@chirag127/oriz-shell/Header.astro';
+import PageFrame from '@chirag127/oriz-shell/PageFrame.astro';
 import { toolHref, webTools } from '~/data/tools';
 
 interface Props {
@@ -11,11 +9,23 @@ interface Props {
   crumb?: string;
 }
 const { title, description, crumb } = Astro.props;
-const nav = [
-  { label: 'Tools', href: '/tools/' },
-  { label: 'Web', href: '/tools/web/' },
-];
-const tools = webTools.map((t) => ({ label: t.name, href: toolHref(t.slug) }));
+const name = 'Oriz Web Tools';
+const home = { label: 'Web tools', href: '/tools/web/' };
+const nav = [home];
+const link = (slug: string) => {
+  const t = webTools.find((w) => w.slug === slug);
+  if (!t) throw new Error(`Unknown web tool ${slug}`);
+  return { label: t.name, href: toolHref(t.slug) };
+};
+const tools = [...webTools.map((t) => ({ label: t.name, href: toolHref(t.slug) })), { label: 'All Oriz tools', href: '/tools/' }];
+const sidebar = {
+  items: [{ label: 'Overview', href: home.href }],
+  groups: [
+    { label: 'SEO tags', items: ['meta-tags', 'og-preview', 'schema'].map(link) },
+    { label: 'Crawling', items: ['robots-txt', 'sitemap'].map(link) },
+    { label: 'Links', items: ['utm'].map(link) },
+  ],
+};
 const breadcrumbs = [
   { label: 'Home', href: '/' },
   { label: 'Tools', href: '/tools/' },
@@ -24,8 +34,24 @@ const breadcrumbs = [
 ];
 ---
 
-<Base title={title} description={description} siteName="ORIZ Web Tools" siteUrl="https://oriz.in" breadcrumbs={breadcrumbs}>
-  <Header slot="header" name="ORIZ Web Tools" homeHref="/tools/web/" section="Web tools" nav={nav} tools={tools} />
-  <div class="mx-auto w-full max-w-4xl"><slot /></div>
-  <Footer slot="footer" name="ORIZ Web Tools" blurb="SEO and web tools that run in your browser." sectionTitle="Tools" links={nav} toolsTitle="Web tools" tools={tools} more={[]} credit="Your data stays on your device." />
-</Base>
+<PageFrame
+  title={title}
+  description={description}
+  siteName={name}
+  siteUrl="https://oriz.in"
+  breadcrumbs={breadcrumbs}
+  header={{ name, homeHref: home.href, section: 'Web tools', nav, tools }}
+  sidebar={sidebar}
+  footer={{
+    name,
+    blurb: 'SEO and web tools that run in your browser.',
+    sectionTitle: 'Sections',
+    links: [home, { label: 'All Oriz tools', href: '/tools/' }],
+    toolsTitle: 'Web tools',
+    tools: webTools.map((t) => ({ label: t.name, href: toolHref(t.slug) })),
+    more: [],
+    credit: 'Your data stays on your device.',
+  }}
+>
+  <slot />
+</PageFrame>
