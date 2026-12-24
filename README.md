@@ -7,7 +7,7 @@ Tools at `/tools/web/<tool>/`:
 - meta-tags: meta tag generator
 - og-preview: Open Graph preview
 - robots-txt: robots.txt generator
-- sitemap: sitemap.xml generator from a URL list
+- sitemap: sitemap.xml generator from a URL list; priority must be blank or from 0 to 1, otherwise copying and downloading stay disabled
 - utm: UTM builder
 - schema: schema JSON-LD generator
 

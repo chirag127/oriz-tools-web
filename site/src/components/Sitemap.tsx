@@ -12,6 +12,7 @@ export default function Sitemap() {
   const [lastmod, setLastmod] = useState('');
   const r = useMemo(() => buildSitemap(urls, { changefreq, priority, lastmod }), [urls, changefreq, priority, lastmod]);
   const notes = [
+    ...r.errors,
     ...(r.invalid.length ? [`Skipped ${r.invalid.length} line(s) that are not http or https URLs.`] : []),
     ...(r.duplicates ? [`Removed ${r.duplicates} duplicate URL(s).`] : []),
   ];

@@ -12,6 +12,22 @@ describe('buildSitemap', () => {
     expect(r.xml).toContain('<priority>0.8</priority>');
     expect(r.xml.startsWith('<?xml')).toBe(true);
   });
+  it.each(['-1', '2', 'Infinity', 'NaN'])('rejects invalid priority %s without exportable XML', (priority) => {
+    const r = buildSitemap('https://example.com/', { priority });
+    expect(r.xml).toBe('');
+    expect(r.errors).toEqual(['Priority must be a number from 0 to 1.']);
+  });
+  it.each(['0', '1'])('accepts boundary priority %s', (priority) => {
+    const r = buildSitemap('https://example.com/', { priority });
+    expect(r.xml).toContain(`<priority>${Number(priority).toFixed(1)}</priority>`);
+    expect(r.errors).toEqual([]);
+  });
+  it.each(['', '  '])('omits blank priority %j', (priority) => {
+    const r = buildSitemap('https://example.com/', { priority });
+    expect(r.xml).toContain('<loc>https://example.com/</loc>');
+    expect(r.xml).not.toContain('<priority>');
+    expect(r.errors).toEqual([]);
+  });
   it('checks http urls', () => {
     expect(isHttpUrl('ftp://a.com')).toBe(false);
     expect(isHttpUrl('http://a.com')).toBe(true);

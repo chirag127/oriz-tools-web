@@ -15,6 +15,17 @@ describe('parseOgTags', () => {
     expect(og.image).toBe('https://a.com/i.png');
     expect(og.twitterCard).toBe('summary');
   });
+  it.each([
+    '<meta property="og:title" content="A > B">',
+    "<meta property='og:title' content='A > B'>",
+    '<meta content="A > B" property="og:title">',
+    "<meta content='A > B' property='og:title'>",
+  ])('keeps greater-than signs inside quoted attributes: %s', (tag) => {
+    const og = parseOgTags(tag + '<meta property="og:description" content="Next tag">');
+    expect(og.title).toBe('A > B');
+    expect(og.description).toBe('Next tag');
+    expect(ogProblems(og)).not.toContain('Missing og:title.');
+  });
   it('falls back to the title tag', () => {
     expect(parseOgTags('<title>Only</title>').title).toBe('Only');
   });

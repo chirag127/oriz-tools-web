@@ -9,6 +9,7 @@ export interface SitemapResult {
   count: number;
   invalid: string[];
   duplicates: number;
+  errors: string[];
 }
 
 const xmlEscape = (v: string): string =>
@@ -39,15 +40,19 @@ export function buildSitemap(urlText: string, options: SitemapOptions = {}): Sit
   }
   const urls = [...seen].slice(0, 50000);
   const priority = options.priority?.trim();
+  const priorityNumber = Number(priority);
+  if (priority && (!Number.isFinite(priorityNumber) || priorityNumber < 0 || priorityNumber > 1)) {
+    return { xml: '', count: 0, invalid, duplicates, errors: ['Priority must be a number from 0 to 1.'] };
+  }
   const body = urls
     .map((u) => {
       const parts = [`    <loc>${xmlEscape(u)}</loc>`];
       if (options.lastmod?.trim()) parts.push(`    <lastmod>${xmlEscape(options.lastmod.trim())}</lastmod>`);
       if (options.changefreq) parts.push(`    <changefreq>${options.changefreq}</changefreq>`);
-      if (priority && Number.isFinite(Number(priority))) parts.push(`    <priority>${Number(priority).toFixed(1)}</priority>`);
+      if (priority) parts.push(`    <priority>${priorityNumber.toFixed(1)}</priority>`);
       return `  <url>\n${parts.join('\n')}\n  </url>`;
     })
     .join('\n');
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}${body ? '\n' : ''}</urlset>\n`;
-  return { xml, count: urls.length, invalid, duplicates };
+  return { xml, count: urls.length, invalid, duplicates, errors: [] };
 }

@@ -1,5 +1,22 @@
 @import '@chirag127/oriz-design/globals.css';
 @import '@chirag127/oriz-shell/shell.css';
 
-html { font-size: 18px; }
-body { font-family: var(--font-sans); line-height: 1.6; }
+@layer components {
+  [data-oriz-tool] :where(.grid > *, pre) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  [data-oriz-tool] :where(p, label, [role='status']) {
+    overflow-wrap: anywhere;
+  }
+
+  [data-oriz-tool] .flex:has(> button) {
+    flex-wrap: wrap;
+  }
+
+  [data-oriz-tool] :where(pre, input[type='checkbox']):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}

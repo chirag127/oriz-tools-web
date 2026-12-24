@@ -22,7 +22,7 @@ function attrs(tag: string): Record<string, string> {
 
 export function parseOgTags(html: string): OgData {
   const tags: Record<string, string> = {};
-  for (const m of html.matchAll(/<meta\b[^>]*>/gi)) {
+  for (const m of html.matchAll(/<meta\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi)) {
     const a = attrs(m[0]);
     const key = a.property ?? a.name;
     if (key && a.content !== undefined && !(key in tags)) tags[key.toLowerCase()] = a.content;

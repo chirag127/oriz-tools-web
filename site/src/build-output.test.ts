@@ -45,13 +45,13 @@ describe.each(pages)('%s uses the kit shell', (path) => {
     expect(sidebar).toMatch(new RegExp(`href="/${path}/" aria-current="page"`));
   });
 
-  it('footer: kit footer, AGPL-3.0-or-later, Cookies link, no MIT', () => {
+  it('footer: kit footer, MIT, Cookies link, no AGPL', () => {
     const footer = footerOf(html);
-    expect(footer).toContain('AGPL-3.0-or-later');
+    expect(footer).toContain('MIT');
     expect(footer).toContain('href="/legal/cookies/"');
     expect(footer).toMatch(/>Cookies</);
     expect(footer).not.toMatch(/Cookie policy/);
-    expect(html).not.toMatch(/\bMIT\b/);
+    expect(html).not.toMatch(/\bAGPL\b/);
   });
 
   it('link grids use kit LinkCard only', () => {
