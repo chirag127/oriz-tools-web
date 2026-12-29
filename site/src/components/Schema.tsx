@@ -1,6 +1,6 @@
-import { Input } from '@chirag127/oriz-shell/ui/input';
-import { NativeSelect, NativeSelectOption } from '@chirag127/oriz-shell/ui/native-select';
-import { Textarea } from '@chirag127/oriz-shell/ui/textarea';
+import { Input } from '@chirag127/oriz-ui/input';
+import { NativeSelect, NativeSelectOption } from '@chirag127/oriz-ui/native-select';
+import { Textarea } from '@chirag127/oriz-ui/textarea';
 import { useMemo, useState } from 'react';
 import { buildSchema, SCHEMA_TYPES, type SchemaFields, type SchemaType, schemaScript } from '../lib/schema';
 import { Code, CopyButton, Field } from './ui';

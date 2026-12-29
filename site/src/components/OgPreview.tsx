@@ -1,4 +1,4 @@
-import { Textarea } from '@chirag127/oriz-shell/ui/textarea';
+import { Textarea } from '@chirag127/oriz-ui/textarea';
 import { useMemo, useState } from 'react';
 import { ogProblems, parseOgTags } from '../lib/og-preview';
 import { Field, Warnings } from './ui';

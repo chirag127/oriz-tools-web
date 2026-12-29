@@ -1,4 +1,4 @@
-import { Input } from '@chirag127/oriz-shell/ui/input';
+import { Input } from '@chirag127/oriz-ui/input';
 import { useMemo, useState } from 'react';
 import { buildUtm } from '../lib/utm';
 import { Code, CopyButton, Field, Warnings } from './ui';

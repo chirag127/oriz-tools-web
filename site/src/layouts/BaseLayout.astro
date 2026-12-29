@@ -1,6 +1,7 @@
 ---
 import '~/styles/global.css';
-import PageFrame from '@chirag127/oriz-shell/PageFrame.astro';
+import PageFrame from '@chirag127/oriz-astro/PageFrame.astro';
+import { LEGAL_LINKS, ORIZ_LICENSE } from '@chirag127/oriz-brand';
 import { toolHref, webTools } from '~/data/tools';
 
 interface Props {
@@ -40,9 +41,11 @@ const breadcrumbs = [
   siteName={name}
   siteUrl="https://oriz.in"
   breadcrumbs={breadcrumbs}
-  header={{ name, homeHref: home.href, section: 'Web tools', nav, tools }}
+  header={{ name, homeHref: home.href, nav, tools }}
   sidebar={sidebar}
   footer={{
+    license: ORIZ_LICENSE,
+    legal: LEGAL_LINKS,
     name,
     blurb: 'SEO and web tools that run in your browser.',
     sectionTitle: 'Sections',

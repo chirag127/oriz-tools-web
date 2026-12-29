@@ -1,5 +1,5 @@
-import { Button } from '@chirag127/oriz-shell/ui/button';
-import { Label } from '@chirag127/oriz-shell/ui/label';
+import { Button } from '@chirag127/oriz-ui/button';
+import { Label } from '@chirag127/oriz-ui/label';
 import { CheckIcon, CopyIcon, DownloadIcon } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 

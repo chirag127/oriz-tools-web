@@ -1,4 +1,4 @@
-import type { IconComponent, LinkCardItem } from '@chirag127/oriz-shell/react';
+import type { IconComponent, LinkCardItem } from '@chirag127/oriz-astro';
 import { BotIcon, BracesIcon, Link2Icon, NetworkIcon, Share2Icon, TagsIcon } from 'lucide-react';
 import { toolHref, type WebTool } from './tools';
 

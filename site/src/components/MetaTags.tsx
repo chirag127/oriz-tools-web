@@ -1,5 +1,5 @@
-import { Input } from '@chirag127/oriz-shell/ui/input';
-import { Textarea } from '@chirag127/oriz-shell/ui/textarea';
+import { Input } from '@chirag127/oriz-ui/input';
+import { Textarea } from '@chirag127/oriz-ui/textarea';
 import { useMemo, useState } from 'react';
 import { buildMetaTags } from '../lib/meta-tags';
 import { Code, CopyButton, Field, Warnings } from './ui';
