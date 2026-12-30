@@ -22,7 +22,7 @@ const related = toolCards(webTools.filter((t) => t.slug !== tool.slug).slice(0, 
 ---
 
 <BaseLayout title={tool.title} description={tool.description} crumb={tool.name}>
-  <ToolPage name={tool.name} tagline={tool.tagline} steps={c.steps} faqs={c.faqs} related={[]}>
+  <ToolPage name={tool.name} tagline={tool.tagline} privacyNote={c.privacyNote} steps={c.steps} faqs={c.faqs} related={[]}>
     {tool.slug === 'meta-tags' && <MetaTags client:load />}
     {tool.slug === 'og-preview' && <OgPreview client:load />}
     {tool.slug === 'robots-txt' && <RobotsTxt client:load />}

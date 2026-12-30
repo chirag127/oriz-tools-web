@@ -1,6 +1,6 @@
 export interface Step { title: string; text: string }
 export interface Faq { question: string; answer: string }
-export interface ToolContent { steps: Step[]; faqs: Faq[] }
+export interface ToolContent { steps: Step[]; faqs: Faq[]; privacyNote?: string }
 
 export const content: Record<string, ToolContent> = {
   'meta-tags': {
@@ -16,15 +16,16 @@ export const content: Record<string, ToolContent> = {
     ],
   },
   'og-preview': {
+    privacyNote: 'Pasted HTML is parsed in your browser. Images load only when you choose Load image; your browser requests the displayed address without a referrer and may send applicable cookies. Redirects may contact other addresses.',
     steps: [
       { title: 'Paste your head HTML', text: 'Copy the head of your page, or just the meta tags, and paste it into the box.' },
-      { title: 'Read the preview', text: 'The card shows the image, title and description that sites use when your link is shared.' },
+      { title: 'Read the preview', text: 'The card shows the title and description locally. Review the image address and select Load image to request it.' },
       { title: 'Fix the warnings', text: 'Add any missing tags listed under the card, then paste again to check.' },
     ],
     faqs: [
-      { question: 'Does it fetch my live page?', answer: 'No. A browser cannot read other sites freely, so you paste the HTML. This also keeps your data on your device.' },
+      { question: 'Does it fetch my live page?', answer: 'No. The pasted HTML is parsed in your browser. Images are not fetched automatically; if you choose Load image, your browser requests the displayed address without a referrer. The server can see your IP address and may receive applicable cookies. Redirects may contact other addresses.' },
       { question: 'Which tags are used?', answer: 'It reads og:title, og:description, og:image, og:url, og:site_name and the Twitter card tags. It falls back to the title tag.' },
-      { question: 'Why is my image missing?', answer: 'The og:image value must be a full URL that starts with http or https, and the image must be public.' },
+      { question: 'Why is my image missing?', answer: 'Select Load image after reviewing the destination. The image URL must be absolute HTTP or HTTPS, and the image must be accessible to your browser.' },
     ],
   },
   'robots-txt': {
